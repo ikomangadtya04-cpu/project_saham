@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!-- =========================
 FILE : dashboard.html
 ========================= -->
@@ -783,4 +784,791 @@ FILE : dashboard.html
     </script>
 
 </body>
+=======
+<!-- =========================
+FILE : dashboard.html
+========================= -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - InvestRank</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='assets/css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>InvestRank</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#section-dashboard" class="nav-scroll active">Dashboard</a></li>
+            <li><a href="#section-saham"     class="nav-scroll">Data Saham</a></li>
+            <li><a href="#section-kriteria"  class="nav-scroll">Kriteria</a></li>
+            <li><a href="#section-ahp"       class="nav-scroll">Perbandingan AHP</a></li>
+            <li><a href="#section-hasil"     class="nav-scroll">Hasil</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- ==================================================
+         SECTION 1 : DASHBOARD
+    =================================================== -->
+    <section class="container dashboard-premium" id="section-dashboard">
+
+    <div class="hero-premium">
+
+        <div class="hero-left">
+
+            <div class="hero-badge">
+                <span></span>
+                Sistem Pendukung Keputusan · AHP
+            </div>
+
+            <h1>
+                Investasi Lebih Cerdas<br>
+                Dengan InvestRank
+            </h1>
+
+            <p>
+                Sistem rekomendasi saham sektor <strong>Consumer Goods</strong>
+                menggunakan metode <strong>Analytical Hierarchy Process (AHP)</strong>
+                — analisis berdasarkan <strong>Return, Risiko, Dividend Yield, dan Stabilitas</strong>.
+            </p>
+
+            <div class="hero-action">
+                <a href="#section-saham" class="hero-btn nav-scroll">
+                    <i class="fa-solid fa-rocket"></i>
+                    Mulai Analisis
+                </a>
+
+                <a href="#section-ahp" class="hero-outline nav-scroll">
+                    <i class="fa-solid fa-sliders"></i>
+                    Input AHP
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="kpi-card">
+                <div class="kpi-icon green">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <p>Saham Terbaik</p>
+                    <h3>{{ ranking[0].kode.replace('.JK','') }}</h3>
+                    <span class="up">↑ Skor {{ "%.3f"|format(ranking[0].skor) }}</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon blue">
+                    <i class="fa-solid fa-check-circle"></i>
+                </div>
+                <div>
+                    <p>Konsistensi AHP</p>
+                    <h3>
+                        {% if ahp is defined %}
+                            CR = {{ "%.3f"|format(ahp.cr) }}
+                        {% else %}
+                            CR = -
+                        {% endif %}
+                    </h3>
+                    <span>Konsisten ✓</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon yellow">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                    <p>Total Emiten</p>
+                    <h3>{{ stocks|length }} Saham</h3>
+                    <span>Consumer Goods IDX</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="stats premium-stats">
+
+        <div class="stat-card">
+            <span class="stat-icon">
+                <i class="fa-solid fa-briefcase"></i>
+            </span>
+            <h2>{{ stocks|length }}</h2>
+            <p>Saham Consumer Goods</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">
+                <i class="fa-solid fa-list-check"></i>
+            </span>
+            <h2>4</h2>
+            <p>Kriteria Penilaian</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">
+                <i class="fa-solid fa-gauge-high"></i>
+            </span>
+            <h2>AHP</h2>
+            <p>Sistem Siap Digunakan</p>
+        </div>
+
+    </div>
+
+    <div class="chart-card premium-chart">
+
+        <div class="chart-header">
+            <div>
+                <h2 class="section-title">Grafik Tren Harga Saham</h2>
+                <p class="chart-subtitle">
+                    Visualisasi pergerakan harga 5 saham Consumer Goods IDX.
+                </p>
+            </div>
+
+            <span class="chart-badge">Periode 30 hari</span>
+        </div>
+
+        <canvas id="stockChart" height="100"></canvas>
+
+    </div>
+
+    <div class="stats premium-stats">
+
+        <div class="stat-card">
+            <span class="stat-icon">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+            </span>
+            <h2>Return</h2>
+            <p>Mengukur tingkat keuntungan saham.</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </span>
+            <h2>Risiko</h2>
+            <p>Mengukur volatilitas harga saham.</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+            </span>
+            <h2>Dividen</h2>
+            <p>Mengukur keuntungan pembagian dividen.</p>
+        </div>
+
+    </div>
+
+    </section>
+
+    <!-- ==================================================
+         SECTION 2 : DATA SAHAM
+    =================================================== -->
+     <section class="container" id="section-saham">
+
+        <h1 class="page-title">Data Saham Consumer Goods</h1>
+
+        <p class="subtitle">
+            Menampilkan data saham berdasarkan return bulanan,
+            dividend yield, dan kestabilan saham.
+        </p>
+
+        <div class="stats">
+
+            <!-- TOTAL RECORD -->
+            <div class="stat-card">
+
+                <span class="stat-icon">
+                    <i class="fa-solid fa-database"></i>
+                </span>
+
+                <h2>
+                    {{ total_record|default(0, true) }}
+                </h2>
+
+                <p>
+                    Total Record
+                </p>
+
+            </div>
+
+            <!-- TOTAL SAHAM -->
+            <div class="stat-card">
+
+                <span class="stat-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </span>
+
+                <h2>
+                    {{ stocks|length }}
+                </h2>
+
+                <p>
+                    Total Saham
+                </p>
+
+            </div>
+
+            <!-- SEKTOR -->
+            <div class="stat-card">
+
+                <span class="stat-icon">
+                    <i class="fa-solid fa-industry"></i>
+                </span>
+
+                <h2>
+                    Consumer
+                </h2>
+
+                <p>
+                    Sektor Saham
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="top-action">
+
+            <div class="left-action">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Cari saham...">
+                </div>
+
+                <select class="filter-select" id="filterSelect">
+                    <option value="">Semua Saham</option>
+
+                    {% for stock in stocks %}
+                    <option value="{{ stock.kode }}">{{ stock.kode }}</option>
+                    {% endfor %}
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table id="stockTable">
+
+                <thead>
+                    <tr>
+                        <th>Saham</th>
+                        <th>Harga</th>
+                        <th>Return (%)</th>
+                        <th>Keterangan</th>
+                        <th>Dividend Yield</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for stock in stocks %}
+                    <tr>
+                        <td>{{ stock.kode }}</td>
+                        <td>Rp {{ "{:,.0f}".format(stock.harga).replace(",", ".") }}</td>
+
+                        <td class="{{ 'positive' if stock.return_pct >= 0 else 'negative' }}">
+                            {{ "%.2f"|format(stock.return_pct) }}%
+                        </td>
+
+                        <td>{{ stock.keterangan }}</td>
+
+                        <td>
+                            {{ stock.dividend }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+    <!-- ==================================================
+         SECTION 3 : KRITERIA
+    =================================================== -->
+    <section class="container" id="section-kriteria">
+
+        <h1 class="page-title">Kriteria Penilaian Saham</h1>
+
+        <p class="subtitle">
+            Sistem menggunakan 4 kriteria utama untuk menentukan saham terbaik
+            pada sektor Consumer Goods menggunakan metode AHP.
+        </p>
+
+        <div class="criteria-grid">
+
+            <div class="criteria-card">
+                <i class="fa-solid fa-arrow-trend-up criteria-icon"></i>
+                <h3>Return</h3>
+                <span class="criteria-type">Benefit Criteria</span>
+                <p>
+                    Mengukur tingkat keuntungan yang diperoleh investor dari
+                    kenaikan harga saham. Semakin tinggi return, semakin baik.
+                </p>
+            </div>
+
+            <div class="criteria-card">
+                <i class="fa-solid fa-chart-line-down criteria-icon"></i>
+                <h3>Risiko</h3>
+                <span class="criteria-type cost">Cost Criteria</span>
+                <p>
+                    Mengukur tingkat volatilitas atau ketidakstabilan harga saham.
+                    Semakin kecil risiko, semakin baik.
+                </p>
+            </div>
+
+            <div class="criteria-card">
+                <i class="fa-solid fa-money-bill-trend-up criteria-icon"></i>
+                <h3>Dividend Yield</h3>
+                <span class="criteria-type">Benefit Criteria</span>
+                <p>
+                    Mengukur keuntungan tambahan yang diterima investor dari
+                    pembagian dividen perusahaan. Nilai lebih tinggi lebih baik.
+                </p>
+            </div>
+
+            <div class="criteria-card">
+                <i class="fa-solid fa-shield-heart criteria-icon"></i>
+                <h3>Stabilitas</h3>
+                <span class="criteria-type">Benefit Criteria</span>
+                <p>
+                    Mengukur kestabilan pergerakan saham dari waktu ke waktu.
+                    Saham yang lebih stabil lebih disukai investor konservatif.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         SECTION 4 : PERBANDINGAN AHP
+    =================================================== -->
+    <section class="container" id="section-ahp">
+
+        <h1 class="page-title">Perbandingan Kriteria AHP</h1>
+
+        <div class="ahp-card">
+
+            <p class="step-text">
+                Langkah <span id="stepNow">1</span> dari 6
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill-ahp" id="progressFill"></div>
+            </div>
+
+            <h1 id="questionTitle">Return vs Risiko</h1>
+
+            <p class="question-subtitle">
+                Mana yang lebih penting dalam memilih saham?
+            </p>
+
+            <div class="slider-top">
+                <span id="leftLabel">Risiko</span>
+                <span id="rightLabel">Return</span>
+            </div>
+
+            <input type="range" min="1" max="9" value="5" id="ahpSlider">
+
+            <div class="slider-scale">
+                <span>Kurang penting</span>
+                <span>Sama penting</span>
+                <span>Sangat penting</span>
+            </div>
+
+            <div class="preview-choice" id="previewText">
+                Pilihan Anda: Return 5x lebih penting dibanding Risiko
+            </div>
+
+            <div class="button-group">
+                <button class="secondary-btn" id="prevBtn">Sebelumnya</button>
+                <button class="primary-btn"   id="nextBtn">Simpan &amp; Lanjut</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         HASIL RANKING
+    =================================================== -->
+    <section class="container" id="section-hasil">
+
+        <div class="page-header">
+
+            <h1>
+                Hasil Ranking Saham
+            </h1>
+
+            <p>
+                Rekomendasi saham sektor consumer goods
+                berdasarkan metode AHP
+            </p>
+
+        </div>
+
+        <!-- =========================
+             SUMMARY
+        ========================== -->
+        <div class="summary-card">
+
+            <div class="summary-item">
+                <h3>{{ ranking|length }}</h3>
+                <span>Total Saham</span>
+            </div>
+
+            <div class="summary-item">
+                <h3>4</h3>
+                <span>Kriteria</span>
+            </div>
+
+            <div class="summary-item">
+                <h3>{{ ranking[0].kode }}</h3>
+                <span>Ranking Terbaik</span>
+            </div>
+
+        </div>
+
+        <!-- =========================
+             BOBOT AHP
+        ========================== -->
+        <h2 class="section-title">
+            Bobot Kriteria AHP
+        </h2>
+
+        <div class="summary-card">
+
+            <div class="summary-item">
+                <h3>{{ "%.4f"|format(ahp.bobot.return) }}</h3>
+                <span>Return</span>
+            </div>
+
+            <div class="summary-item">
+                <h3>{{ "%.4f"|format(ahp.bobot.risiko) }}</h3>
+                <span>Risiko</span>
+            </div>
+
+            <div class="summary-item">
+                <h3>{{ "%.4f"|format(ahp.bobot.dividend) }}</h3>
+                <span>Dividend Yield</span>
+            </div>
+
+            <div class="summary-item">
+                <h3>{{ "%.4f"|format(ahp.bobot.stabilitas) }}</h3>
+                <span>Stabilitas</span>
+            </div>
+
+        </div>
+
+        <!-- =========================
+             CI & CR
+        ========================== -->
+        <h2 class="section-title">
+            Konsistensi AHP
+        </h2>
+
+        <div class="summary-card">
+
+            <div class="summary-item">
+                <h3>{{ "%.4f"|format(ahp.ci) }}</h3>
+                <span>Consistency Index</span>
+            </div>
+
+            <div class="summary-item">
+                <h3>{{ "%.4f"|format(ahp.cr) }}</h3>
+                <span>Consistency Ratio</span>
+            </div>
+
+            <div class="summary-item">
+
+                {% if ahp.cr <= 0.1 %}
+                    <h3 style="color:#10b981;">
+                        Konsisten
+                    </h3>
+                {% else %}
+                    <h3 style="color:#ef4444;">
+                        Tidak Konsisten
+                    </h3>
+                {% endif %}
+
+                <span>Status Konsistensi</span>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             WARNING
+        ========================== -->
+        {% if ahp.cr > 0.1 %}
+
+        <div class="summary-card"
+             style="
+             border:2px solid #ef4444;
+             margin-top:20px;
+             ">
+
+            <div class="summary-item">
+
+                <h3 style="color:#ef4444;">
+                    Peringatan
+                </h3>
+
+                <span>
+                    Nilai CR lebih dari 0.1.
+                    Perbandingan AHP tidak konsisten,
+                    silakan ulangi input AHP.
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- =========================
+             RESET BUTTON
+        ========================== -->
+        <div style="margin:30px 0;">
+
+            <a href="{{ url_for('reset_ahp') }}"
+               class="hero-btn"
+               onclick="return confirm('Yakin ingin reset data AHP?')">
+
+                Reset AHP
+
+            </a>
+
+        </div>
+
+        <!-- =========================
+             TOP RANKING
+        ========================== -->
+        <h2 class="section-title">
+            Top Ranking Saham
+        </h2>
+
+        <div class="ranking-card">
+
+            {% for saham in ranking[:3] %}
+
+            <div class="stock-card {% if loop.index == 1 %}top{% endif %}">
+
+                <div class="rank">
+
+                    {% if loop.index == 1 %}
+                        🥇
+                    {% elif loop.index == 2 %}
+                        🥈
+                    {% else %}
+                        🥉
+                    {% endif %}
+
+                </div>
+
+                <h3>{{ saham.kode }}</h3>
+
+                {% if saham.skor >= 0.80 %}
+                    <span class="badge green">
+                        Sangat Direkomendasikan
+                    </span>
+
+                {% elif saham.skor >= 0.65 %}
+                    <span class="badge yellow">
+                        Layak Dipertimbangkan
+                    </span>
+
+                {% else %}
+                    <span class="badge blue">
+                        Stabil
+                    </span>
+                {% endif %}
+
+                <div class="score">
+                    {{ "%.3f"|format(saham.skor) }}
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="fill"
+                    style="
+                    width:
+                    {{ saham['skor'] * 100 }}%;
+                    ">
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- =========================
+             DETAIL TABLE
+        ========================== -->
+        <h2 class="section-title">
+            Detail Ranking
+        </h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Ranking</th>
+                        <th>Saham</th>
+                        <th>Skor</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for saham in ranking %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ saham.kode }}</td>
+
+                        <td>
+                            {{ "%.3f"|format(saham.skor) }}
+                        </td>
+
+                        <td>
+
+                            {% if saham.skor >= 0.80 %}
+
+                                <span class="badge green">
+                                    Direkomendasikan
+                                </span>
+
+                            {% elif saham.skor >= 0.65 %}
+
+                                <span class="badge yellow">
+                                    Dipertimbangkan
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge blue">
+                                    Stabil
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         SCRIPTS — dimuat sekali di bawah
+    =================================================== -->
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JS per fitur -->
+    <script src="{{ url_for('static', filename='assets/js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/js/saham.js') }}"></script>
+
+    <!-- hasilURL mengarah ke anchor, bukan halaman lain -->
+    <script>
+        const hasilURL = "#section-hasil";
+    </script>
+    <script src="{{ url_for('static', filename='assets/js/ahp.js') }}"></script>
+
+    <!-- ==================================================
+         SMOOTH SCROLL + ACTIVE NAVBAR
+    =================================================== -->
+    <script>
+        // Smooth scroll saat klik nav
+        document.querySelectorAll('.nav-scroll').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Active navbar saat scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-scroll');
+
+        window.addEventListener('scroll', function () {
+            let current = '';
+            sections.forEach(function (section) {
+                if (window.scrollY >= section.offsetTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(function (link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+>>>>>>> 0c5f50586eb9232c2827a47d290b9af75f69f1c6
 </html>
